@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>链接加速器 · GitHub 一条链接变十条</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#131a22; --panel2:#0f151c; --line:#243040;
+    --txt:#e8eef6; --dim:#8a9bb0; --accent:#38d39f; --accent2:#4a9eff;
+    --warn:#ffb340; --radius:14px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.6;padding:18px 14px 40px;max-width:760px;margin:0 auto;
+  }
+  h1{font-size:21px;margin:6px 0 4px;letter-spacing:.5px}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--dim);font-size:12.5px;margin-bottom:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:14px}
+  textarea{
+    width:100%;min-height:76px;resize:vertical;background:var(--panel2);color:var(--txt);
+    border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;outline:none;
+  }
+  textarea:focus{border-color:var(--accent2)}
+  .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  button{
+    font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--txt);padding:9px 14px;font-size:13.5px;
+    transition:.15s;flex:0 0 auto;
+  }
+  button:active{transform:scale(.97)}
+  button.primary{background:linear-gradient(135deg,#2ee6a8,#3ec8ff);color:#06131a;border:none;font-weight:700;flex:1 1 120px}
+  button.ghost{color:var(--dim)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .chip{
+    font-size:11.5px;padding:5px 9px;border-radius:99px;border:1px dashed var(--line);
+    color:var(--dim);cursor:pointer;background:transparent
+  }
+  .chip:active{color:var(--accent);border-color:var(--accent)}
+  .sec-title{
+    display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.5px;
+    color:var(--dim);text-transform:uppercase;margin:20px 2px 9px
+  }
+  .sec-title:after{content:"";flex:1;height:1px;background:var(--line)}
+  .item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+  .item .head{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+  .name{font-size:12.5px;font-weight:600;color:var(--txt);font-family:ui-monospace,Menlo,Consolas,monospace}
+  .tag{font-size:10px;padding:1px 6px;border-radius:5px;border:1px solid var(--line);color:var(--dim)}
+  .tag.self{color:#06131a;background:var(--accent);border-color:var(--accent);font-weight:700}
+  .tag.ok{color:var(--accent);border-color:rgba(56,211,159,.45)}
+  .tag.warn{color:var(--warn);border-color:rgba(255,179,64,.4)}
+  .link{
+    display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12px;color:var(--accent2);word-break:break-all;text-decoration:none;
+    background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;
+  }
+  .link:active{opacity:.7}
+  .acts{display:flex;gap:6px;margin-top:7px}
+  .acts button{flex:1;font-size:12px;padding:7px 8px}
+  .empty{color:var(--dim);font-size:13px;text-align:center;padding:18px 6px}
+  .note{font-size:12px;color:var(--dim);line-height:1.7}
+  .note b{color:var(--txt);font-weight:600}
+  .kv{font-size:12px;color:var(--dim);margin-top:6px}
+  .kv code{color:var(--txt);font-family:ui-monospace,Menlo,Consolas,monospace}
+  details{margin-top:8px}
+  summary{cursor:pointer;font-size:12.5px;color:var(--dim);outline:none}
+  details[open] summary{color:var(--txt);margin-bottom:8px}
+  .dead{font-size:12px;color:#8a9bb0;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;line-height:1.9}
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;
+    background:var(--accent);color:#06131a;font-weight:700;font-size:13px;
+    padding:9px 18px;border-radius:99px;pointer-events:none;transition:.22s;z-index:99
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  footer{margin-top:26px;font-size:11.5px;color:#5d6f85;text-align:center;line-height:1.9}
+  input[type=text]{
+    width:100%;background:var(--panel2);color:var(--txt);border:1px solid var(--line);
+    border-radius:10px;padding:9px 11px;font-size:13px;outline:none;
+    font-family:ui-monospace,Menlo,Consolas,monospace
+  }
+  input[type=text]:focus{border-color:var(--accent2)}
+</style>
+</head>
+<body>
+
+<h1>链接<span>加速器</span></h1>
+<div class="sub">粘贴一条 GitHub 链接，直接给出 7 条可用加速线路 · 2026-12-29 实测</div>
+
+<div class="card">
+  <textarea id="inp" placeholder="https://github.com/owner/repo/releases/download/v1.0/app-arm64.apk&#10;或 github.com/owner/repo ，也支持 raw / blob / archive / git clone"></textarea>
+  <div class="row">
+    <button class="ghost" id="paste">粘贴</button>
+    <button class="ghost" id="clear">清空</button>
+    <button class="primary" id="go">生成加速链接</button>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<div id="out"></div>
+
+<div class="sec-title">自建线路（可选）</div>
+<div class="card">
+  <div class="note">自己部署了 Cloudflare Worker / Deno Deploy 后，把它的地址填进来，会排到列表第一位，且大文件不受公益站限流影响。</div>
+  <div style="margin-top:9px"><input type="text" id="self" placeholder="https://xxx.workers.dev/"></div>
+  <div class="row"><button id="saveSelf">保存自建前缀</button><button class="ghost" id="clearSelf">清除</button></div>
+</div>
+
+<div class="card">
+  <div class="note">
+    <b>用法：</b>镜像站是「前缀拼在后面」结构，原链接一个字符都不用改，失效就把前缀换成列表里下一条。<br>
+    <b>不支持：</b>私仓 clone、带 Token/Cookie 的请求、GitHub 登录。只用于公开资源。<br>
+    <b>大文件：</b>公益站带宽有限，几百 MB 的 Release 建议用自建线路或 <code>curl -C -</code> 断点续传。
+  </div>
+  <details>
+    <summary>已失效，别再用了（2026-12 复测）</summary>
+    <div class="dead">
+      ghfast.top · 域名已解析不到<br>
+      ghproxy.net · 源码包 500 / clone 超时<br>
+      mirror.ghproxy.com 与 ghproxy.com · 原最大站，已关停<br>
+      hub.gitmirror.com · 超时<br>
+      gh.llkk.cc · 超时
+      github.moeyy.xyz · 连接失败<br>
+      fastgit / cnpmjs · 祖传方案，早已失效
+    </div>
+  </details>
+</div>
+
+<footer>
+  只做链接转换，不中转、不记录任何内容 · 页面可离线使用<br>
+  自建代理请勿用于私仓或携带凭据的请求
+</footer>
+
+<div class="toast" id="toast">已复制</div>
+
+</body>
+</html>
