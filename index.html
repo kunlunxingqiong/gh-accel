@@ -2,139 +2,206 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>链接加速器 · GitHub 一条链接变十条</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>链接加速器 · 一条 GitHub 链接变十条</title>
 <style>
-  :root{
-    --bg:#0b0f14; --panel:#131a22; --panel2:#0f151c; --line:#243040;
-    --txt:#e8eef6; --dim:#8a9bb0; --accent:#38d39f; --accent2:#4a9eff;
-    --warn:#ffb340; --radius:14px;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt)}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    font-size:15px;line-height:1.6;padding:18px 14px 40px;max-width:760px;margin:0 auto;
-  }
-  h1{font-size:21px;margin:6px 0 4px;letter-spacing:.5px}
-  h1 span{color:var(--accent)}
-  .sub{color:var(--dim);font-size:12.5px;margin-bottom:16px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:14px}
-  textarea{
-    width:100%;min-height:76px;resize:vertical;background:var(--panel2);color:var(--txt);
-    border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;outline:none;
-  }
-  textarea:focus{border-color:var(--accent2)}
-  .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-  button{
-    font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);
-    background:var(--panel2);color:var(--txt);padding:9px 14px;font-size:13.5px;
-    transition:.15s;flex:0 0 auto;
-  }
-  button:active{transform:scale(.97)}
-  button.primary{background:linear-gradient(135deg,#2ee6a8,#3ec8ff);color:#06131a;border:none;font-weight:700;flex:1 1 120px}
-  button.ghost{color:var(--dim)}
-  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-  .chip{
-    font-size:11.5px;padding:5px 9px;border-radius:99px;border:1px dashed var(--line);
-    color:var(--dim);cursor:pointer;background:transparent
-  }
-  .chip:active{color:var(--accent);border-color:var(--accent)}
-  .sec-title{
-    display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.5px;
-    color:var(--dim);text-transform:uppercase;margin:20px 2px 9px
-  }
-  .sec-title:after{content:"";flex:1;height:1px;background:var(--line)}
-  .item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
-  .item .head{display:flex;align-items:center;gap:7px;margin-bottom:6px}
-  .name{font-size:12.5px;font-weight:600;color:var(--txt);font-family:ui-monospace,Menlo,Consolas,monospace}
-  .tag{font-size:10px;padding:1px 6px;border-radius:5px;border:1px solid var(--line);color:var(--dim)}
-  .tag.self{color:#06131a;background:var(--accent);border-color:var(--accent);font-weight:700}
-  .tag.ok{color:var(--accent);border-color:rgba(56,211,159,.45)}
-  .tag.warn{color:var(--warn);border-color:rgba(255,179,64,.4)}
-  .link{
-    display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    font-size:12px;color:var(--accent2);word-break:break-all;text-decoration:none;
-    background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;
-  }
-  .link:active{opacity:.7}
-  .acts{display:flex;gap:6px;margin-top:7px}
-  .acts button{flex:1;font-size:12px;padding:7px 8px}
-  .empty{color:var(--dim);font-size:13px;text-align:center;padding:18px 6px}
-  .note{font-size:12px;color:var(--dim);line-height:1.7}
-  .note b{color:var(--txt);font-weight:600}
-  .kv{font-size:12px;color:var(--dim);margin-top:6px}
-  .kv code{color:var(--txt);font-family:ui-monospace,Menlo,Consolas,monospace}
-  details{margin-top:8px}
-  summary{cursor:pointer;font-size:12.5px;color:var(--dim);outline:none}
-  details[open] summary{color:var(--txt);margin-bottom:8px}
-  .dead{font-size:12px;color:#8a9bb0;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;line-height:1.9}
-  .toast{
-    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;
-    background:var(--accent);color:#06131a;font-weight:700;font-size:13px;
-    padding:9px 18px;border-radius:99px;pointer-events:none;transition:.22s;z-index:99
-  }
-  .toast.on{opacity:1;transform:translate(-50%,0)}
-  footer{margin-top:26px;font-size:11.5px;color:#5d6f85;text-align:center;line-height:1.9}
-  input[type=text]{
-    width:100%;background:var(--panel2);color:var(--txt);border:1px solid var(--line);
-    border-radius:10px;padding:9px 11px;font-size:13px;outline:none;
-    font-family:ui-monospace,Menlo,Consolas,monospace
-  }
-  input[type=text]:focus{border-color:var(--accent2)}
+:root{--bg:#0b0f14;--pn:#131a22;--pn2:#0f151c;--ln:#243040;--tx:#e8eef6;--dm:#8a9bb0;--ac:#38d39f;--ac2:#4a9eff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0 auto;padding:18px 14px 40px;max-width:760px;background:var(--bg);color:var(--tx);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+h1{font-size:21px;margin:6px 0 4px}h1 i{color:var(--ac);font-style:normal}
+.sub{color:var(--dm);font-size:12.5px;margin-bottom:16px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:14px}
+textarea,input{width:100%;background:var(--pn2);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;font-size:13.5px;outline:none;font-family:ui-monospace,Menlo,Consolas,monospace}
+textarea{min-height:74px;resize:vertical}textarea:focus,input:focus{border-color:var(--ac2)}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid var(--ln);border-radius:10px;background:var(--pn2);color:var(--tx);padding:9px 14px;font-size:13.5px}
+button:active{transform:scale(.97)}button.p{flex:1 1 120px;border:0;font-weight:700;color:#06131a;background:linear-gradient(135deg,#2ee6a8,#3ec8ff)}button.g{color:var(--dm)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{font-size:11.5px;padding:5px 9px;border:1px dashed var(--ln);border-radius:99px;color:var(--dm);background:0}
+.st{display:flex;align-items:center;gap:8px;margin:20px 2px 9px;font-size:12px;letter-spacing:1.5px;color:var(--dm)}
+.st:after{content:"";flex:1;height:1px;background:var(--ln)}
+.it{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.hd{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.nm{font:600 12.5px ui-monospace,Menlo,Consolas,monospace}
+.tg{font-size:10px;padding:1px 6px;border:1px solid var(--ln);border-radius:5px;color:var(--dm)}
+.tg.s{color:#06131a;background:var(--ac);border-color:var(--ac);font-weight:700}
+.tg.o{color:var(--ac);border-color:rgba(56,211,159,.45)}
+.lk{display:block;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ac2);word-break:break-all;text-decoration:none;background:var(--pn2);border:1px solid var(--ln);border-radius:8px;padding:8px 10px}
+.lk:active{opacity:.7}
+.acts{display:flex;gap:6px;margin-top:7px}.acts button{flex:1;font-size:12px;padding:7px}
+.nt{font-size:12px;color:var(--dm);line-height:1.7}.nt b{color:var(--tx)}
+.kv{font-size:12px;color:var(--dm);margin-top:6px}.kv code{color:var(--tx);font-family:ui-monospace,Menlo,monospace}
+details{margin-top:8px}summary{font-size:12.5px;color:var(--dm);cursor:pointer}
+.dd{font:12px/1.9 ui-monospace,Menlo,monospace;color:var(--dm);word-break:break-all}
+.tt{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;padding:9px 18px;border-radius:99px;background:var(--ac);color:#06131a;font-weight:700;font-size:13px;pointer-events:none;transition:.22s;z-index:9}
+.tt.on{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:26px;font-size:11.5px;color:#5d6f85;text-align:center;line-height:1.9}
 </style>
 </head>
 <body>
-
-<h1>链接<span>加速器</span></h1>
-<div class="sub">粘贴一条 GitHub 链接，直接给出 7 条可用加速线路 · 2026-12-29 实测</div>
+<h1>链接<i>加速器</i></h1>
+<div class="sub">粘贴一条 GitHub 链接 → 7 条可用加速线路 · 2026-12-29 实测</div>
 
 <div class="card">
-  <textarea id="inp" placeholder="https://github.com/owner/repo/releases/download/v1.0/app-arm64.apk&#10;或 github.com/owner/repo ，也支持 raw / blob / archive / git clone"></textarea>
-  <div class="row">
-    <button class="ghost" id="paste">粘贴</button>
-    <button class="ghost" id="clear">清空</button>
-    <button class="primary" id="go">生成加速链接</button>
-  </div>
-  <div class="chips" id="chips"></div>
+<textarea id="inp" placeholder="https://github.com/owner/repo/releases/download/v1.0/app-arm64.apk&#10;也支持 github.com/owner/repo、raw、blob、archive、git clone"></textarea>
+<div class="row"><button class="g" id="pst">粘贴</button><button class="g" id="clr">清空</button><button class="p" id="go">生成加速链接</button></div>
+<div class="chips" id="chips"></div>
 </div>
 
 <div id="out"></div>
 
-<div class="sec-title">自建线路（可选）</div>
+<div class="st">自建线路（可选）</div>
 <div class="card">
-  <div class="note">自己部署了 Cloudflare Worker / Deno Deploy 后，把它的地址填进来，会排到列表第一位，且大文件不受公益站限流影响。</div>
-  <div style="margin-top:9px"><input type="text" id="self" placeholder="https://xxx.workers.dev/"></div>
-  <div class="row"><button id="saveSelf">保存自建前缀</button><button class="ghost" id="clearSelf">清除</button></div>
+<div class="nt">部署了自己的 Worker / Deno Deploy 后填这里，会排到第一位，大文件不受公益站限流。</div>
+<div style="margin-top:9px"><input id="self" placeholder="https://xxx.workers.dev/"></div>
+<div class="row"><button id="sv">保存自建前缀</button><button class="g" id="cs">清除</button></div>
 </div>
 
 <div class="card">
-  <div class="note">
-    <b>用法：</b>镜像站是「前缀拼在后面」结构，原链接一个字符都不用改，失效就把前缀换成列表里下一条。<br>
-    <b>不支持：</b>私仓 clone、带 Token/Cookie 的请求、GitHub 登录。只用于公开资源。<br>
-    <b>大文件：</b>公益站带宽有限，几百 MB 的 Release 建议用自建线路或 <code>curl -C -</code> 断点续传。
-  </div>
-  <details>
-    <summary>已失效，别再用了（2026-12 复测）</summary>
-    <div class="dead">
-      ghfast.top · 域名已解析不到<br>
-      ghproxy.net · 源码包 500 / clone 超时<br>
-      mirror.ghproxy.com 与 ghproxy.com · 原最大站，已关停<br>
-      hub.gitmirror.com · 超时<br>
-      gh.llkk.cc · 超时
-      github.moeyy.xyz · 连接失败<br>
-      fastgit / cnpmjs · 祖传方案，早已失效
-    </div>
-  </details>
+<div class="nt"><b>用法</b> 前缀拼在原链接前面，原链接一个字都不用改；哪条不通就换下一条。<br>
+<b>不支持</b> 私仓、Token、Cookie、GitHub 登录，只走公开资源。<br>
+<b>大文件</b> 公益站带宽有限，几百 MB 用自建线路或 <code>curl -C -</code> 续传。</div>
+<details><summary>已失效，别再试（2026-12 复测）</summary>
+<div class="dd">ghfast.top 解析不到<br>ghproxy.net 500<br>ghproxy.com / mirror.ghproxy.com 已关停<br>hub.gitmirror.com、gh.llkk.cc 超时<br>github.moeyy.xyz 连接失败<br>fastgit、cnpmjs 早已失效</div></details>
 </div>
 
-<footer>
-  只做链接转换，不中转、不记录任何内容 · 页面可离线使用<br>
-  自建代理请勿用于私仓或携带凭据的请求
-</footer>
+<footer>只做链接转换，不中转、不记录 · 可离线使用<br>自建代理请勿用于私仓或携带凭据的请求</footer>
+<div class="tt" id="tt">已复制</div>
 
-<div class="toast" id="toast">已复制</div>
+<script>
+var M = [
+  "https://gh-proxy.com/", "https://gh-proxy.org/", "https://xsadwsd.kdns.fr/",
+  "https://github.ednovas.xyz/", "https://ghproxy.imciel.com/", "https://fastgit.cc/", "https://tvv.tw/"
+];
+var S = [
+  ["Release 附件", "https://github.com/2dust/v2rayNG/releases/download/1.9.1/v2rayNG_1.9.1_arm64-v8a.apk"],
+  ["仓库主页", "https://github.com/hunshcn/gh-proxy"],
+  ["raw 文件", "https://raw.githubusercontent.com/octocat/Hello-World/master/README"],
+  ["源码 zip", "https://github.com/hunshcn/gh-proxy/archive/refs/heads/master.zip"]
+];
+var $ = function (id) { return document.getElementById(id); };
+var out = $("out"), inp = $("inp");
+var SELF = localStorage.getItem("ghp_self") || "";
+$("self").value = SELF;
 
+function tt(m) {
+  var t = $("tt"); t.textContent = m || "已复制"; t.className = "tt on";
+  clearTimeout(window.__t); window.__t = setTimeout(function () { t.className = "tt"; }, 1400);
+}
+function cop(txt) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function () { tt("已复制"); }, function () { fb(txt); });
+  } else fb(txt);
+}
+function fb(txt) {
+  var a = document.createElement("textarea");
+  a.value = txt; a.style.position = "fixed"; a.style.opacity = "0";
+  document.body.appendChild(a); a.select();
+  try { document.execCommand("copy"); tt("已复制"); } catch (e) { tt("长按链接手动复制"); }
+  document.body.removeChild(a);
+}
+function norm(raw) {
+  var u = (raw || "").trim();
+  if (!u) return null;
+  u = u.replace(/^git clone\s+/i, "").replace(/^["'<]+|["'>]+$/g, "");
+  if (/^(github\.com|raw\.githubusercontent\.com|gist\.githubusercontent\.com|codeload\.github\.com)/i.test(u)) u = "https://" + u;
+  u = u.replace(/^http:\/\//i, "https://");
+  u = u.replace(/^(https:\/\/github\.com\/[^\/]+\/[^\/]+?)\.git(\/|$)/i, "$1$2");
+  if (!/^https:\/\//i.test(u)) return null;
+  try { new URL(u); } catch (e) { return null; }
+  return u;
+}
+function parse(u) {
+  var h = new URL(u).hostname.toLowerCase();
+  var s = u.replace(/^https:\/\//, "").split("#")[0].split("?")[0].split("/");
+  var r = { h: h, k: "?", o: "", p: "", ref: "", f: "" };
+  if (h === "github.com" || h === "www.github.com") {
+    r.o = s[1] || ""; r.p = s[2] || "";
+    var q = s.slice(3);
+    if (q[0] === "releases" && q[1] === "download") r.k = "release";
+    else if (q[0] === "archive") r.k = "archive";
+    else if (q[0] === "blob" || q[0] === "raw") { r.k = "blob"; r.ref = q[1] || ""; r.f = q.slice(2).join("/"); }
+    else if (r.o && r.p) r.k = "repo";
+    return r;
+  }
+  if (h === "raw.githubusercontent.com" || h === "gist.githubusercontent.com") {
+    r.k = "raw"; r.o = s[1] || ""; r.p = s[2] || ""; r.ref = s[3] || ""; r.f = s.slice(4).join("/");
+    return r;
+  }
+  if (h === "codeload.github.com") { r.k = "archive"; r.o = s[1] || ""; r.p = s[2] || ""; }
+  return r;
+}
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function row(name, kind, link) {
+  var tg = kind === "self" ? '<i class="tg s">自建</i>' : '<i class="tg o">可用</i>';
+  return '<div class="it"><div class="hd"><span class="nm">' + esc(name) + "</span>" + tg + "</div>" +
+    '<a class="lk" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(link) + "</a>" +
+    '<div class="acts"><button data-c="' + esc(link) + '">复制</button></div></div>';
+}
+function st(t) { return '<div class="st">' + t + "</div>"; }
+
+function run() {
+  var u = norm(inp.value);
+  if (!u) { out.innerHTML = '<div class="card"><div class="nt">粘贴一条 github.com / raw.githubusercontent.com 链接再生成</div></div>'; return; }
+  var r = parse(u);
+  if (r.k === "?") { out.innerHTML = '<div class="card"><div class="nt">只认 github.com、raw.githubusercontent.com、codeload.github.com</div></div>'; return; }
+  var kn = { release: "Release 附件", archive: "源码包", blob: "仓库内文件", raw: "raw 文件", repo: "仓库主页" }[r.k];
+  var h = '<div class="card"><div class="kv">识别为 <code>' + kn + "</code> · <code>" + esc(r.o) + "/" + esc(r.p) + "</code></div></div>";
+
+  h += st("前缀型镜像 · 7 条");
+  if (SELF) {
+    var host = "自建线路";
+    try { host = new URL(SELF).host; } catch (e) {}
+    h += row(host, "self", SELF + u);
+  }
+  for (var i = 0; i < M.length; i++) h += row(M[i].replace("https://", "").replace(/\/$/, ""), "ok", M[i] + u);
+
+  if (r.k === "repo") h += st("专用通道") + row("kkgithub 整站镜像", "ok", "https://kkgithub.com/" + r.o + "/" + r.p);
+  if ((r.k === "blob" || r.k === "raw") && r.ref && r.f)
+    h += st("专用通道") + row("jsDelivr CDN", "ok", "https://fastly.jsdelivr.net/gh/" + r.o + "/" + r.p + "@" + r.ref + "/" + r.f);
+
+  if (r.k === "repo") {
+    h += st("git clone 命令") + '<div class="it"><div class="hd"><span class="nm">clone</span></div><div class="lk">' +
+      esc("git clone " + M[0] + u + ".git") + '</div><div class="acts"><button data-c="' + esc("git clone " + M[0] + u + ".git") + '">复制命令</button></div></div>';
+  } else {
+    var fn = (u.split("/").pop() || "file").split("?")[0];
+    var cmd = 'curl -L -C - -o ' + fn + ' "' + M[0] + u + '"';
+    h += st("下载命令 · 断点续传") + '<div class="it"><div class="hd"><span class="nm">curl</span></div><div class="lk">' +
+      esc(cmd) + '</div><div class="acts"><button data-c="' + esc(cmd) + '">复制命令</button></div></div>';
+  }
+  h += '<div class="card"><div class="nt">一条不通就换下一条。全都不通说明网络被拦，换自建 Worker 或换网络（移动数据 / DNS）再试。</div></div>';
+  out.innerHTML = h;
+  var bs = out.querySelectorAll("[data-c]");
+  for (var j = 0; j < bs.length; j++) bs[j].onclick = function () { cop(this.getAttribute("data-c")); };
+  out.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+for (var i = 0; i < S.length; i++) {
+  (function (s) {
+    var b = document.createElement("button");
+    b.className = "chip"; b.textContent = s[0];
+    b.onclick = function () { inp.value = s[1]; run(); };
+    $("chips").appendChild(b);
+  })(S[i]);
+}
+
+$("go").onclick = run;
+$("clr").onclick = function () { inp.value = ""; out.innerHTML = ""; inp.focus(); };
+$("pst").onclick = function () {
+  if (!navigator.clipboard || !navigator.clipboard.readText) { tt("请长按输入框粘贴"); return; }
+  navigator.clipboard.readText().then(function (t) {
+    if (t) { inp.value = t.trim(); run(); } else tt("剪贴板是空的");
+  }, function () { tt("请长按输入框粘贴"); });
+};
+$("sv").onclick = function () {
+  var v = $("self").value.trim();
+  if (!v) { tt("先填地址"); return; }
+  if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+  if (v.slice(-1) !== "/") v += "/";
+  try { new URL(v); } catch (e) { tt("地址格式不对"); return; }
+  SELF = v; localStorage.setItem("ghp_self", v); $("self").value = v; tt("已保存"); run();
+};
+$("cs").onclick = function () { SELF = ""; localStorage.removeItem("ghp_self"); $("self").value = ""; tt("已清除"); run(); };
+</script>
 </body>
 </html>
